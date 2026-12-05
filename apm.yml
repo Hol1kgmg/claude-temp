@@ -1,6 +1,6 @@
 name: project
 version: 0.0.0
-# claude は symlink の .claude/skills・.claude/rules への配置を拒否する。rules は antigravity で .agents/rules に置くため applyTo が効かない（adr/from-template/0011）
+# claude target は使わない（adr/from-template/0011）
 targets: [agent-skills, antigravity]
 dependencies:
   apm:

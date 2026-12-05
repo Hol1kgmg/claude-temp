@@ -21,7 +21,7 @@ dependencies:
   - .agents/skills/template-sync-review/SKILL.md
   deployed_file_hashes:
     .agents/skills/bot-pr-routine/SKILL.md: sha256:418ced00e03c74c411c97befdd26e63d20eba20119966336c63c80601485c9e9
-    .agents/skills/init-from-template/SKILL.md: sha256:3a28ef86d8bd25409051f692484f46a8383e3008d81c0c8bcea12a3e37d95306
+    .agents/skills/init-from-template/SKILL.md: sha256:b58b2ba3647738ccf7102de169d0f31a38bd66e4118aba7e9321602ec9b9dc75
     .agents/skills/template-sync-review/SKILL.md: sha256:deda8f9dfa60bd112fd51e50192cf049ab10f95bd0871adcd3bf2681a747c47a
   source: local
   local_path: ./packages/template
@@ -291,9 +291,9 @@ dependencies:
   is_virtual: true
   package_type: apm_package
   deployed_files:
-  - .claude/rules/orca-worktree.md
+  - .agents/rules/orca-worktree.md
   deployed_file_hashes:
-    .claude/rules/orca-worktree.md: sha256:0fac71a864977bee34f44eecd93093e324616bdcea08fb3232b91217414605cb
+    .agents/rules/orca-worktree.md: sha256:0fac71a864977bee34f44eecd93093e324616bdcea08fb3232b91217414605cb
   content_hash: sha256:2d7a66e6fb486cad63cab80a5ebbbfaa1e64809ca82820f82af9970d1701820b
 - repo_url: hol1kgmg/skills
   materialization_repo_url: Hol1kgmg/skills
@@ -790,7 +790,7 @@ deployments:
   owners:
   - ./packages/template
   active_owner: ./packages/template
-  content_hash: sha256:3a28ef86d8bd25409051f692484f46a8383e3008d81c0c8bcea12a3e37d95306
+  content_hash: sha256:b58b2ba3647738ccf7102de169d0f31a38bd66e4118aba7e9321602ec9b9dc75
 - kind: project-relative
   target: agent-skills
   value: .agents/skills/japanese-tech-writing
@@ -1728,8 +1728,8 @@ deployments:
   active_owner: nanaism/yomiyasu/skills/yomiyasu
   content_hash: sha256:d536a6d2256c559e60ab4ca237eb9f6ac34f277e5b5c284bd5640b9c39171b53
 - kind: project-relative
-  target: claude
-  value: .claude/rules/orca-worktree.md
+  target: antigravity
+  value: .agents/rules/orca-worktree.md
   runtime: null
   scope: project
   owners:

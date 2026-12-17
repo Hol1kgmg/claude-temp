@@ -4,6 +4,8 @@ lockfile の更新は Dependabot（[.github/dependabot.yml](../.github/dependabo
 
 skill / rules の取得元を更新する PR（`apm.yml` / `apm.lock.yaml` を変える PR）は auto-merge しない。`dependabot-review` スキルで差分をレビューし、`just apm-fix-lock <PR 番号>` で lock を直してから、`ci.yaml` の `check` が通ったものを手動でマージする。それ以外の PR（ツール系 input、GitHub Actions）は `dependabot-auto-merge.yaml` が auto-merge を設定し、`check` が通ればメジャー更新も含めてマージされる（[ADR 0004](../adr/from-template/0004-auto-merge-non-skill-dependabot-prs.md)）。auto-merge はテンプレートリポジトリでだけ動く。派生リポジトリにも `dependabot.yml` と workflow はそのまま降るが、auto-merge は動かず、すべての PR を `dependabot-review` スキルでレビューして手動でマージする。派生側で止める場合は各 `updates` エントリに `open-pull-requests-limit: 0` を書く。ファイルは同期対象なので削除しない。
 
+閉じた Dependabot PR のブランチは `dependabot-branch-cleanup.yaml` が消す。PR が閉じたときに加え、週 1 回（月曜 09:00 JST）残りを掃除する。auto-merge のマージは `GITHUB_TOKEN` が行うため、closed では workflow が起動せず、リポジトリ設定のブランチ自動削除も働かないことがあるからだ。
+
 **なぜこの構成なのかは [adr/from-template/0003](../adr/from-template/0003-update-skill-sources-via-dependabot.md) にある。**
 
 ## ブランチ保護

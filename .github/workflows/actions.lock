@@ -7,6 +7,7 @@ workflows:
         - 'actions/checkout@v5.1.0'
         - 'determinatesystems/nix-installer-action@v20'
     '.github/workflows/dependabot-auto-merge.yaml': []
+    '.github/workflows/dependabot-branch-cleanup.yaml': []
     '.github/workflows/template-dependabot-close.yaml': []
     '.github/workflows/template-sync.yaml':
         - 'actions/checkout@v5.1.0'

@@ -33,4 +33,4 @@ else
 fi
 
 # ステータスライン表示
-printf '%s (%s) | Context: \033[%sm%s%% used\033[0m | %s%s\n' "$model" "$api_time" "$color" "$used" "${last_active:--}" "$pr"
+printf '%s (%s) | Context: \033[%sm%s%%\033[0m | %s%s\n' "$model" "$api_time" "$color" "$used" "${last_active:--}" "$pr"

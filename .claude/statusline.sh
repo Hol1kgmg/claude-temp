@@ -21,5 +21,14 @@ if [ -z "$(find "$pr_cache" -mmin -5 2>/dev/null)" ]; then
 fi
 pr=$(cat "$pr_cache")
 
+used_int=${used%.*}
+if [ "$used_int" -ge 60 ]; then
+  color=31
+elif [ "$used_int" -ge 40 ]; then
+  color=33
+else
+  color=0
+fi
+
 # ステータスライン表示
-echo "${model} | Context: ${used}% used | ${latency}s | ${last_active:--}${pr}"
+printf '%s | Context: \033[%sm%s%% used\033[0m | %ss | %s%s\n' "$model" "$color" "$used" "$latency" "${last_active:--}" "$pr"
